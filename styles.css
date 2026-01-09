@@ -1,0 +1,56 @@
+/* styles.css */
+:root {
+  --bg: #0f1221;
+  --panel: #171a2f;
+  --accent: #6c8cff;
+  --text: #e7e9ff;
+  --success: #36d399;
+  --danger: #ff7b7b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text);
+}
+.header, .footer {
+  padding: 16px; background: var(--panel); display: flex; justify-content: space-between; align-items: center;
+}
+.game {
+  max-width: 900px; margin: 20px auto; padding: 16px;
+  display: grid; gap: 20px; grid-template-columns: 1fr; 
+}
+.target-area { display: grid; gap: 12px; }
+#instruction { font-size: 18px; }
+#targetDisplay { font-weight: 700; color: var(--accent); }
+
+#targetBox {
+  width: 220px; height: 220px; border-radius: 16px; margin-top: 8px;
+  background: #aaa; display: grid; place-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  transition: background-color .35s ease, transform .25s ease, box-shadow .25s ease;
+}
+#targetBox.correct {
+  transform: scale(1.04);
+  box-shadow: 0 20px 40px rgba(54, 211, 153, .4);
+  outline: 3px solid var(--success);
+}
+#targetBox.wrong {
+  animation: shake .25s linear;
+  outline: 3px solid var(--danger);
+}
+@keyframes shake { 0%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 100%{transform:translateX(0)} }
+
+#controls { display: grid; gap: 12px; }
+.controls-row { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  background: var(--panel); color: var(--text); border: 1px solid #2a2f4a; padding: 10px 14px;
+  border-radius: 10px; cursor: pointer; transition: background .2s ease, transform .2s ease;
+}
+button:hover { background: #222645; transform: translateY(-1px); }
+button.primary { background: var(--accent); border-color: var(--accent); }
+label { display: block; margin-top: 8px; }
+input[type="text"], input[type="number"], input[type="range"] {
+  width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2a2f4a; background: #121428; color: var(--text);
+}
+.progress { display: flex; gap: 12px; }
+.actions { display: flex; gap: 8px; }

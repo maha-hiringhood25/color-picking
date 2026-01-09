@@ -1,0 +1,39 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Color Picker Challenge</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <h1>Color Picker Challenge</h1>
+    <div class="progress">
+      <span id="levelName">Level: Named Colors</span>
+      <span id="score">Score: 0</span>
+    </div>
+  </header>
+
+  <main class="game">
+    <div class="target-area">
+      <p id="instruction">Make the box: <span id="targetDisplay">red</span></p>
+      <div id="targetBox" aria-label="target box"></div>
+    </div>
+
+    <div id="controls"></div>
+
+    <div class="actions">
+      <button id="nextBtn" disabled>Next</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p id="hint">Hint: Use background-color!</p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
